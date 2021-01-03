@@ -1,6 +1,12 @@
+import helpers.session
 from flask import Flask,render_template,redirect,url_for,request,session,flash
 from datetime import timedelta
 from flask_sqlalchemy import SQLAlchemy
+
+import helpers.date_helper
+import helpers.file_helper
+import helpers.string_helper
+import helpers.validation_helper
 
 app = Flask(__name__)
 app.secret_key = "Hello"
@@ -37,7 +43,7 @@ def login():
         if found_user:
             session["email"] = found_user.email
         else:
-            usr = users(user,"")
+            usr = users(user,"Please Enter Your mail")
             db.session.add(usr)
             db.session.commit()
 
@@ -72,6 +78,10 @@ def logout():
     session.pop("user",None)
     session.pop("email",None)
     return redirect(url_for("home"))
+
+@app.route("/form")
+def form():
+    return render_template("form.html")
 
 if __name__ == "__main__":
     db.create_all()
